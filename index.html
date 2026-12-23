@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eeede8">
+<title>NOXEL X1 — Full-frame mirrorless camera</title>
+<meta name="description" content="Explore the NOXEL X1, a 45 MP full-frame mirrorless camera with mechanical dials, a 35 mm f/1.8 prime and 8K video. Try all four finishes in 3D.">
+<meta property="og:title" content="NOXEL X1 — Full-frame mirrorless">
+<meta property="og:description" content="One camera, four finishes. Explore the X1 in 3D.">
+<meta property="og:image" content="img/x1-burgundy.webp">
+<link rel="icon" type="image/svg+xml" href="img/noxel.svg">
+<link rel="preload" href="models/x1.js" as="script" fetchpriority="high">
+<script>
+  if (!location.hash && !scrollY && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.dataset.arrival = innerWidth < 768 ? 'short' : 'full';
+  }
+</script>
+<link rel="stylesheet" href="css/style.css">
+<script defer src="models/x1.js"></script>
+<script defer src="js/engine.js"></script>
+<script defer src="js/main.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="symbol" viewBox="0 0 42 30"><path fill="currentColor" stroke="none" d="M0 28 12.5 2h9L9 28ZM16 18.8l4.5-9.5L29.5 28h-9ZM24.1 2H42L33 20.8Z" fill-rule="nonzero"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M4.4 7.6h15.2l1.1 12.2a1 1 0 0 1-1.1 1.1H4.4a1 1 0 0 1-1.1-1.1Z"/><path d="M8.4 9.7V6.1a3.6 3.6 0 1 1 7.2 0v3.6"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 1.7 9.1 5.1v10.4L12 22.3l-9.1-5.1V6.8zM3.3 7l8.7 5 8.7-5M12 12v10"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="rotate" viewBox="0 0 24 24"><path d="M6 16c-3-1-4.5-2.5-4.5-4.2C1.5 8.6 6 6 12 6s10.5 2.6 10.5 5.8-4.5 5.7-10.5 5.7h-1m2-3.2-3.2 3.2 3.2 3.1"/></symbol>
+  <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 5v5h5m-5-.4a8.5 8.5 0 1 1 .6 7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.5v17L20 12z"/></symbol>
+</svg>
+
+<header class="header">
+  <div class="wrap bar">
+    <a class="brand" href="#overview" aria-label="Noxel home"><svg><use href="#symbol"/></svg>NOXEL</a>
+    <nav id="links" aria-label="Main">
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#design">Design</a>
+      <a href="#imaging">Technology</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#specs">Specs</a>
+    </nav>
+    <div class="actions">
+      <button type="button" class="pill primary" id="checkout" aria-haspopup="dialog" aria-controls="request"><svg><use href="#bag"/></svg>Buy now</button>
+      <button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="sequence" id="overview">
+    <div class="stage">
+      <section class="hero wrap" aria-label="NOXEL X1">
+        <div class="heroTitle" aria-hidden="true"><span>X1</span></div>
+        <h1 class="intro" id="modelName"><span class="line"><span>Full-frame</span></span> <br><span class="line"><span>mirrorless</span></span></h1>
+        <div class="finishes heroFinishes" data-palette></div>
+        <dl class="summary">
+          <div><dt>Resolution</dt><dd>45<span> MP</span></dd></div>
+          <div><dt>Video</dt><dd>8K</dd></div>
+          <div><dt>Photo burst</dt><dd>20<span> fps</span></dd></div>
+        </dl>
+        <button class="pill view3d"><svg><use href="#cube"/></svg>View in 3D</button>
+      </section>
+      <div class="rig" id="stageRig">
+        <div class="shadow"></div>
+        <div class="cameraFrames">
+          <img id="heroRender" class="render" hidden alt="">
+          <noscript><img class="render" src="img/x1-burgundy.webp" width="1728" height="1296" alt="Burgundy NOXEL X1 with a 35 mm lens"></noscript>
+          <img id="detailRender" class="render" width="1584" height="1188" alt="">
+          <canvas id="camera" aria-label="Rotatable NOXEL X1" width="800" height="600"></canvas>
+        </div>
+      </div>
+      <section class="design wrap" aria-labelledby="designTitle">
+        <div class="designCopy">
+          <h2 id="designTitle"><span class="line"><span>Hands-on control</span></span></h2>
+          <div class="segments" role="group" aria-label="Explore the camera body">
+            <button aria-pressed="true">Dials</button>
+            <button aria-pressed="false">Grip</button>
+            <button aria-pressed="false">Viewfinder</button>
+          </div>
+          <p class="bodyCopy" id="designInfo" aria-live="polite">Set shutter speed, ISO and exposure compensation with three milled dials. Feel each click with your eye still at the finder.</p>
+        </div>
+      </section>
+    </div>
+    <div id="design" class="waypoint"></div>
+  </div>
+  <section id="imaging" class="cropSection" aria-labelledby="imagingTitle">
+    <div class="wrap darkroom">
+      <div class="cropIntro reveal">
+        <h2 id="imagingTitle"><span class="line"><span>Room to crop</span></span></h2>
+        <p class="bodyCopy">Crop a 45 MP photograph and see how much resolution you keep.</p>
+      </div>
+      <div class="cropStage">
+        <div id="cropSource">
+          <img id="powder" src="img/powder.webp" loading="lazy" alt="A skier in red carving through powder on a sunlit slope" width="1536" height="1024" draggable="false">
+          <div id="cropViewport" tabindex="0" role="group" aria-label="Crop area. Drag or use the arrow keys to move. Plus and minus resize the frame.">
+            <div class="thirds" aria-hidden="true"></div>
+            <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <span class="resizeGrip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13L13 5M6 18 18 6m-7 13 8-8"/></svg></span>
+          </div>
+        </div>
+      </div>
+      <div class="cropControls reveal">
+        <div id="cropFormats" role="group" aria-label="Frame proportions">
+          <button type="button" data-format="3:2" aria-label="Landscape, 3 by 2" aria-pressed="true"><span><i></i></span>3:2</button>
+          <button type="button" data-format="1:1" aria-label="Square, 1 by 1" aria-pressed="false"><span><i></i></span>1:1</button>
+          <button type="button" data-format="4:5" aria-label="Portrait, 4 by 5" aria-pressed="false"><span><i></i></span>4:5</button>
+          <button type="button" data-format="9:16" aria-label="Story, 9 by 16" aria-pressed="false"><span><i></i></span>9:16</button>
+        </div>
+        <div class="cropAction">
+          <button class="pill primary" id="seeCrop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v15a2 2 0 0 0 2 2h15M2 5h15a2 2 0 0 1 2 2v15"/></svg>View crop</button>
+          <output id="cropResult" aria-live="off"><strong id="remaining"></strong><span id="dimensions"></span></output>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="optics" class="optics" aria-labelledby="opticsTitle">
+    <div class="wrap lesson opticsLayout">
+      <div class="lessonText reveal">
+        <h2 id="opticsTitle"><span class="line"><span>Depth of field</span></span></h2>
+        <p class="bodyCopy">The focus stays on the hiker. Change the aperture of the 35 mm lens and watch the village across the lake.</p>
+      </div>
+      <figure class="focusPicture reveal">
+        <div class="depthPhoto" role="img" aria-label="A hiker in a burgundy jacket looking across a mountain lake toward a village">
+          <img id="scenery" loading="lazy" src="img/lake.webp" alt="" width="1536" height="1024">
+          <canvas id="backgroundPlate" aria-hidden="true"></canvas>
+          <canvas id="subject" aria-hidden="true"></canvas>
+        </div>
+        <figcaption><span>35 mm</span><span id="focusResult">Soft background</span></figcaption>
+      </figure>
+      <div class="focusTools reveal">
+        <div class="apControl">
+          <div class="barrel" aria-hidden="true">
+            <img loading="lazy" src="img/optics.webp" alt="" width="1312" height="1312">
+            <canvas width="840" height="840" id="iris"></canvas>
+          </div>
+          <div class="aperture">
+            <label for="stop">Aperture</label><output id="fnumber" for="stop">f/1.8</output>
+            <input id="stop" type="range" min="0" max="7" value="0" step="1" aria-valuetext="f/1.8">
+            <div class="ticks" aria-hidden="true"><span>1.8</span><span>2.8</span><span>4</span><span>5.6</span><span>8</span><span>11</span><span>16</span><span>22</span></div>
+          </div>
+        </div>
+        <p id="focusCopy" aria-live="polite">At f/1.8, a wide aperture isolates the hiker from the distant shore.</p>
+      </div>
+    </div>
+  </section>
+  <section id="gallery" class="gallery dark" aria-labelledby="galleryTitle">
+    <div class="wrap">
+      <div class="galleryIntro">
+        <h2 id="galleryTitle" class="reveal"><span class="line"><span>Behind each shot</span></span></h2>
+      </div>
+      <div id="shutters" class="shutters" role="group" aria-label="Six shooting techniques">
+        <figure class="blade street selected">
+          <button class="openShot" aria-label="Shutter speed" aria-expanded="true" aria-controls="exposureNote">
+            <img loading="lazy" src="img/city.webp" alt="A pedestrian in a yellow coat passes a train in the rain" width="1536" height="1024">
+            <span class="bladeLabel">Shutter speed</span>
+            <span class="bladeIcon" aria-hidden="true"><svg><use href="#expand"/></svg></span>
+          </button>
+          <figcaption hidden>
+            <p>At 1/30 s, the passing train leaves streaks of light. The pedestrian moves slowly enough for the folds in the yellow coat to stay visible.</p>
+            <span>35 mm &nbsp; f/1.8 &nbsp; 1/30 s &nbsp; ISO 1600</span>
+          </figcaption>
+        </figure>
+        <figure class="blade face">
+          <button class="openShot" aria-label="Eye autofocus" aria-expanded="false" aria-controls="exposureNote">
+            <img loading="lazy" src="img/portrait.webp" alt="Wind catches the curls of a woman wearing a burgundy coat" width="1536" height="1024">
+            <span class="bladeLabel">Eye autofocus</span>
+            <span class="bladeIcon" aria-hidden="true"><svg><use href="#expand"/></svg></span>
+          </button>
+          <figcaption hidden>
+            <p>At f/2, a small shift can throw the eyes out of focus. Eye tracking holds the nearer eye sharp as the wind blows curls across her face.</p>
+            <span>35 mm &nbsp; f/2 &nbsp; 1/1000 s &nbsp; ISO 200</span>
+          </figcaption>
+        </figure>
+        <figure class="blade peaks">
+          <button class="openShot" aria-label="Exposure" aria-expanded="false" aria-controls="exposureNote">
+            <img loading="lazy" src="img/alps.webp" alt="First light on the peaks above layers of mountain mist" width="1536" height="1024">
+            <span class="bladeLabel">Exposure</span>
+            <span class="bladeIcon" aria-hidden="true"><svg><use href="#expand"/></svg></span>
+          </button>
+          <figcaption hidden>
+            <p>Metering for the sunlit ridge preserves the texture in the bright rock. The cooler slopes fall into shadow, revealing the layers of mist between them.</p>
+            <span>35 mm &nbsp; f/8 &nbsp; 1/500 s &nbsp; ISO 100</span>
+          </figcaption>
+        </figure>
+        <figure class="blade club">
+          <button class="openShot" aria-label="Low-light performance" aria-expanded="false" aria-controls="exposureNote">
+            <img loading="lazy" src="img/session.webp" alt="Warm stage light falls on a saxophonist in a dark club" width="1536" height="1024">
+            <span class="bladeLabel">Low-light performance</span>
+            <span class="bladeIcon" aria-hidden="true"><svg><use href="#expand"/></svg></span>
+          </button>
+          <figcaption hidden>
+            <p>At ISO 6400, a shutter speed of 1/250 s keeps the player’s fingers sharp. The stage lights still set the mood.</p>
+            <span>35 mm &nbsp; f/1.8 &nbsp; 1/250 s &nbsp; ISO 6400</span>
+          </figcaption>
+        </figure>
+        <!-- Photograph, Pexels 30174960 · https://www.pexels.com/photo/kingfisher-diving-into-water-capturing-fish-30174960/ -->
+        <figure class="blade bird">
+          <button class="openShot" aria-label="Burst shooting" aria-expanded="false" aria-controls="exposureNote">
+            <img loading="lazy" src="img/kingfisher.webp" alt="A kingfisher bursts out of the water with a fish in its beak" width="1800" height="1006">
+            <span class="bladeLabel">Burst shooting</span>
+            <span class="bladeIcon" aria-hidden="true"><svg><use href="#expand"/></svg></span>
+          </button>
+          <figcaption hidden>
+            <p>The kingfisher clears the water in a split second. At 20 fps, you can pick the frame where its wings open and the spray hangs in the air.</p>
+            <span>Photo burst · 20 fps &nbsp; 1/2000 s</span>
+          </figcaption>
+        </figure>
+        <!-- Excerpt from Mixkit 39889 · https://mixkit.co/free-stock-video/dancer-moving-with-her-body-under-a-veil-39889/ -->
+        <figure class="blade film">
+          <button class="openShot" aria-label="Video recording" aria-expanded="false" aria-controls="exposureNote">
+            <video playsinline muted loop preload="none" poster="img/veil.webp" aria-label="A dancer lifts a lace veil through warm and cool light"><source src="img/veil.mp4" type="video/mp4"></video>
+            <span class="bladeLabel">Video recording</span>
+            <span class="bladeIcon" aria-hidden="true"><svg><use href="#expand"/></svg></span>
+          </button>
+          <button class="playFilm round" aria-label="Play film" hidden><svg><use href="#play"/></svg></button>
+          <figcaption hidden>
+            <p>Watch the lace trail behind the dancer’s hands. At 24 fps, a little motion blur softens the folds as she turns.</p>
+            <span>Video · 24 fps &nbsp; 6 seconds</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="thumbs" role="group" aria-label="Choose a shot"></div>
+      <div id="exposureNote" class="exposureNote" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </section>
+
+  <section class="specs" id="specs" aria-labelledby="specTitle">
+    <div class="wrap specGrid">
+      <div class="reveal specHeading">
+        <h2 id="specTitle"><span class="line"><span>X1 in detail</span></span></h2>
+        <div class="specModel" id="specModel" tabindex="0" role="group" aria-label="Rotate the X1 using a drag or the arrow keys">
+          <img class="render" id="specBackup" hidden alt="NOXEL X1 with a 35 mm lens">
+        </div>
+        <div class="turnHint"><svg aria-hidden="true"><use href="#rotate"/></svg>Drag to rotate</div>
+      </div>
+      <div class="data">
+        <div class="specColumn">
+          <details><summary>Image sensor</summary>
+            <dl><div><dt>Type</dt><dd>Full-frame BSI CMOS</dd></div><div><dt>Dimensions</dt><dd>36 × 24 mm</dd></div><div><dt>Resolution</dt><dd>45 MP · 8192 × 5464</dd></div><div><dt>Sensitivity</dt><dd>ISO 100–51,200</dd></div><div><dt>File formats</dt><dd>14-bit RAW, JPEG, HEIF</dd></div></dl>
+          </details>
+          <details><summary>Lens &amp; focus</summary>
+            <dl><div><dt>Included lens</dt><dd>Summit 35 mm f/1.8</dd></div><div><dt>Mount</dt><dd>NOXEL N mount</dd></div><div><dt>Aperture</dt><dd>f/1.8–f/22 · 9 blades</dd></div><div><dt>Filter thread</dt><dd>67 mm</dd></div><div><dt>Autofocus</dt><dd>Hybrid AF with eye tracking</dd></div></dl>
+          </details>
+          <details><summary>Photo &amp; video</summary>
+            <dl><div><dt>Continuous shooting</dt><dd>20 fps electronic · 10 fps mechanical</dd></div><div><dt>Video</dt><dd>8K up to 30p · 4K up to 120p</dd></div><div><dt>Recording</dt><dd>10-bit 4:2:2 · H.265</dd></div><div><dt>Stabilization</dt><dd>5-axis sensor shift</dd></div><div><dt>Shutter speed</dt><dd>30 s to 1/8000 s · Bulb</dd></div></dl>
+          </details>
+        </div>
+        <div class="specColumn">
+          <details><summary>Body &amp; connectivity</summary>
+            <dl><div><dt>Body</dt><dd>Magnesium alloy</dd></div><div><dt>Viewfinder</dt><dd>5.76M-dot OLED</dd></div><div><dt>Monitor</dt><dd>3.2-inch touchscreen</dd></div><div><dt>Storage</dt><dd>SD UHS-II</dd></div><div><dt>Connections</dt><dd>USB-C, HDMI, Wi-Fi, Bluetooth</dd></div><div><dt>Weight</dt><dd>545 g body only</dd></div></dl>
+          </details>
+          <details><summary>In the box</summary><p>X1 body, Summit 35 mm f/1.8 lens, front and rear lens caps, body cap, rechargeable battery, USB-C charging cable and woven strap.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="dark">
+  <div class="wrap">
+    <div class="footTop">
+      <a class="brand" href="#overview" aria-label="Noxel home"><svg><use href="#symbol"/></svg>NOXEL</a>
+      <a class="mail" href="mailto:darkroom@noxel.camera">darkroom@noxel.camera</a>
+    </div>
+    <div class="footBottom">
+      <span>© 2026 NOXEL</span>
+      <a href="#privacy" class="openPolicy">Privacy policy</a>
+      <a href="https://artempunin.vercel.app/" target="_blank" rel="noopener noreferrer" class="credit">Created by Artem Punin</a>
+    </div>
+  </div>
+</footer>
+<dialog id="viewer" class="full" aria-label="NOXEL X1 3D viewer">
+  <div class="viewerHeader"><strong>NOXEL X1</strong><button class="round close" aria-label="Close viewer"><svg><use href="#close"/></svg></button></div>
+  <div id="orbit" tabindex="0" aria-label="Drag or use arrow keys to turn the X1. Plus and minus keys change magnification.">
+    <div class="viewModel"><img class="render" id="backup" alt="NOXEL X1" hidden></div>
+  </div>
+  <div class="viewerControls">
+    <div class="finishes" data-palette></div>
+    <p id="instructions" role="status">Drag to rotate</p>
+    <div class="tools">
+      <button class="round" id="smaller" aria-label="Zoom out" title="Zoom out">−</button>
+      <button class="round" id="larger" aria-label="Zoom in" title="Zoom in">+</button>
+      <button class="round" id="spin" aria-pressed="false" title="Auto-rotate" aria-label="Auto-rotate"><svg><use href="#rotate"/></svg></button>
+      <button class="round" id="reset" title="Reset angle and zoom" aria-label="Reset angle and zoom"><svg><use href="#resetIcon"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<dialog id="cropDialog" class="full dark" aria-label="Compare the crop with the original photograph">
+  <button class="round close" aria-label="Close crop preview"><svg><use href="#close"/></svg></button>
+  <div class="printArea">
+    <div class="printPhoto"><img alt="Selected area of the ski photograph" draggable="false"></div>
+  </div>
+  <div class="printBar">
+    <div class="compare" role="group" aria-label="Compare photographs">
+      <button type="button" aria-pressed="false">Original</button>
+      <button type="button" aria-pressed="true">Crop</button>
+    </div>
+    <output id="printSize" aria-live="polite"></output>
+  </div>
+</dialog>
+<dialog id="lightbox" class="full dark" aria-label="Photograph and shooting notes">
+  <button class="round close" aria-label="Close viewer"><svg><use href="#close"/></svg></button>
+  <div class="lightImage"></div>
+  <div id="lightInfo"></div>
+</dialog>
+<dialog class="sheet" id="request" aria-labelledby="requestTitle">
+  <button class="round close" aria-label="Close order" autofocus><svg><use href="#close"/></svg></button>
+  <div id="requestBody">
+    <div class="kitPreview">
+      <div class="kitImage"><img width="1264" height="948" src="img/front-burgundy.webp" id="kit" alt="NOXEL X1 in Burgundy"></div>
+      <div class="finishes" data-palette></div>
+    </div>
+    <div class="kitConfig">
+      <h2 id="requestTitle">NOXEL X1</h2>
+      <p>With Summit 35&nbsp;mm f/1.8 lens</p>
+      <div class="priceRow">
+        <div class="qty" role="group" aria-label="Quantity">
+          <button type="button" aria-label="Decrease quantity" data-step="-1" disabled>−</button>
+          <output aria-label="Quantity" class="count">1</output>
+          <button type="button" aria-label="Increase quantity" data-step="1">+</button>
+        </div>
+        <output class="total" aria-label="Total price">$2,499</output>
+      </div>
+      <form id="orderForm" method="dialog">
+        <label>Name<input required name="name" autocomplete="name" maxlength="80" pattern=".*\S.*" placeholder="Full name"></label>
+        <label>Phone number<input type="tel" required name="phone" autocomplete="tel" inputmode="tel" maxlength="26" placeholder="+1 202 555 0143"></label>
+        <div class="privacyLink"><a class="openPolicy" href="#privacy">Privacy policy</a></div>
+        <button class="pill primary" type="submit"><svg><use href="#bag"/></svg>Order now</button>
+      </form>
+    </div>
+  </div>
+  <div id="thanks" hidden><h2 id="summaryTitle">Order summary</h2><p id="summaryText"></p><p id="summaryTotal"></p><button class="close pill primary">Done</button></div>
+</dialog>
+<dialog id="privacy" class="sheet" aria-labelledby="privacyTitle">
+  <button class="round close" aria-label="Close privacy policy"><svg><use href="#close"/></svg></button>
+  <h2 id="privacyTitle">Privacy policy</h2>
+  <h3>Your order details</h3>
+  <p>The form asks for your name and phone number. This preview checks those fields in your browser and uses your chosen finish and quantity to display the order total.</p>
+  <p>The form does not send your name or phone number to NOXEL, save them on the site, or share them with third parties. Both fields are cleared when you confirm your selection or close the form.</p>
+  <h3>Site visits</h3>
+  <p>This page uses no advertising or analytics trackers. The hosting provider may process routine connection information such as your IP address to deliver the page.</p>
+  <h3>External links</h3>
+  <p>Opening the creator’s portfolio takes you to another site. Using the contact link opens your email app. If you send a message, the recipient receives your address and the information you include.</p>
+</dialog>
+</body>
+</html>
